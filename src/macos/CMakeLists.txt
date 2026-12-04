@@ -5,7 +5,10 @@ set(MODULE_ALIAS libdisplaydevice::platform)
 # Globing headers (so that they appear in some IDEs) and sources
 file(GLOB HEADER_LIST CONFIGURE_DEPENDS "include/display_device/macos/*.h")
 file(GLOB HEADER_DETAIL_LIST CONFIGURE_DEPENDS "include/display_device/macos/detail/*.h")
-file(GLOB SOURCE_LIST CONFIGURE_DEPENDS "*.cpp")
+file(GLOB SOURCE_LIST CONFIGURE_DEPENDS "*.cpp" "*.mm")
+
+# CGVirtualDisplay is only reachable from Objective-C
+set_source_files_properties(virtual_display_api.mm PROPERTIES COMPILE_OPTIONS "-fobjc-arc")
 
 # Automatic library - will be static or dynamic based on user setting
 add_library(${MODULE} ${HEADER_LIST} ${HEADER_DETAIL_LIST} ${SOURCE_LIST})
@@ -23,4 +26,5 @@ target_link_libraries(${MODULE} PRIVATE
         nlohmann_json::nlohmann_json
         "-framework CoreFoundation"
         "-framework CoreGraphics"
+        "-framework Foundation"
         "-framework IOKit")

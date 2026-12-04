@@ -15,6 +15,10 @@ namespace display_device {
   std::unique_ptr<DisplayPowerInterface> makeDisplayPower() {
     return nullptr;
   }
+
+  std::unique_ptr<VirtualDisplayInterface> makeVirtualDisplay() {
+    return nullptr;
+  }
 }  // namespace display_device
 
 #endif

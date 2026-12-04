@@ -27,4 +27,8 @@ namespace display_device {
   std::unique_ptr<DisplayPowerInterface> makeDisplayPower() {
     return std::make_unique<WinDisplayPower>(std::make_shared<WinApiLayer>());
   }
+
+  std::unique_ptr<VirtualDisplayInterface> makeVirtualDisplay() {
+    return nullptr;
+  }
 }  // namespace display_device

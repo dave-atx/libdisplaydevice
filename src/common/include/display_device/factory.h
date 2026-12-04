@@ -14,6 +14,7 @@
 #include "display_power_interface.h"
 #include "settings_manager_interface.h"
 #include "settings_persistence_interface.h"
+#include "virtual_display_interface.h"
 
 namespace display_device {
   /**
@@ -38,4 +39,10 @@ namespace display_device {
    * @returns A display power manager, or nullptr when the platform is unsupported.
    */
   [[nodiscard]] std::unique_ptr<DisplayPowerInterface> makeDisplayPower();
+
+  /**
+   * @brief Create the default virtual display manager for the current platform.
+   * @returns A virtual display manager, or nullptr when the platform is unsupported.
+   */
+  [[nodiscard]] std::unique_ptr<VirtualDisplayInterface> makeVirtualDisplay();
 }  // namespace display_device

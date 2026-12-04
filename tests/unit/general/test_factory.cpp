@@ -36,3 +36,15 @@ TEST_S(MakeDisplayPower) {
   EXPECT_EQ(display_power, nullptr);
 #endif
 }
+
+TEST_S(MakeVirtualDisplay) {
+  const auto virtual_display {display_device::makeVirtualDisplay()};
+
+#if defined(__APPLE__)
+  ASSERT_NE(virtual_display, nullptr);
+  EXPECT_FALSE(virtual_display->getDisplayName().has_value());
+  EXPECT_FALSE(virtual_display->isRemovalPending());
+#else
+  EXPECT_EQ(virtual_display, nullptr);
+#endif
+}

@@ -10,6 +10,8 @@
 #include "display_device/macos/mac_api_layer.h"
 #include "display_device/macos/mac_display_device.h"
 #include "display_device/macos/settings_manager.h"
+#include "display_device/macos/virtual_display.h"
+#include "display_device/macos/virtual_display_api.h"
 
 namespace display_device {
   std::unique_ptr<SettingsManagerInterface> makeSettingsManager(const SettingsManagerFactoryConfig &config) {
@@ -24,5 +26,9 @@ namespace display_device {
 
   std::unique_ptr<DisplayPowerInterface> makeDisplayPower() {
     return std::make_unique<MacDisplayPower>(std::make_shared<MacApiLayer>());
+  }
+
+  std::unique_ptr<VirtualDisplayInterface> makeVirtualDisplay() {
+    return std::make_unique<MacVirtualDisplay>(std::make_shared<MacVirtualDisplayApi>(), std::make_shared<MacApiLayer>());
   }
 }  // namespace display_device
